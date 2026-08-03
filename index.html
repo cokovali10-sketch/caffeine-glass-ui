@@ -1,0 +1,2069 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Glass Coffee Co. — Premium specialty coffee crafted in silence, brewed to perfection. Espresso, cold brew, pour-over & artisanal tea." />
+  <meta name="theme-color" content="#0F0B08" />
+  <title>Glass Coffee Co. — Crafted in Silence, Brewed to Perfection</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ============================================================
+       GLASS COFFEE CO. — DESIGN SYSTEM
+       ============================================================ */
+    :root {
+      --bg-deep: #0F0B08;
+      --bg-roast: #1A120B;
+      --gold: #D4AF37;
+      --gold-bright: #F0CD6A;
+      --gold-soft: rgba(212, 175, 55, 0.35);
+      --gold-grad: linear-gradient(135deg, #F0CD6A 0%, #D4AF37 55%, #B8912B 100%);
+      --cream: #F5E6D3;
+      --cream-dim: rgba(245, 230, 211, 0.62);
+      --cream-faint: rgba(245, 230, 211, 0.38);
+      --glass-bg: rgba(255, 255, 255, 0.05);
+      --glass-border: rgba(255, 255, 255, 0.1);
+      --glass-hi: rgba(255, 255, 255, 0.16);
+      --blur: 16px;
+      --shadow-card: 0 24px 60px -20px rgba(0, 0, 0, 0.65);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: "Cormorant Garamond", serif;
+      --font-body: "Manrope", sans-serif;
+    }
+
+    *,
+    *::before,
+    *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html { scroll-behavior: smooth; scroll-snap-type: y proximity; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; scroll-snap-type: none; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-weight: 300;
+      color: var(--cream);
+      background: var(--bg-deep);
+      overflow-x: hidden;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 90% 60% at 50% 6%, rgba(212, 175, 55, 0.08), transparent 60%),
+        linear-gradient(160deg, #0F0B08 0%, #120C08 45%, var(--bg-roast) 100%),
+        radial-gradient(ellipse 60% 50% at 50% 112%, rgba(26, 18, 11, 0.92), transparent 70%);
+    }
+
+    body.no-scroll { overflow: hidden; }
+
+    ::selection { background: rgba(212, 175, 55, 0.35); color: #fff; }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* ---------- Background 3D canvas ---------- */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: -1;
+      pointer-events: none;
+      display: block;
+    }
+
+    /* ---------- Scroll progress ---------- */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 1000;
+      background: var(--gold-grad);
+      box-shadow: 0 0 12px var(--gold-soft);
+    }
+
+    /* ---------- Floating glass navbar ---------- */
+    .navbar {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1140px, calc(100% - 36px));
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      background: rgba(15, 11, 8, 0.5);
+      backdrop-filter: blur(var(--blur)) saturate(135%);
+      -webkit-backdrop-filter: blur(var(--blur)) saturate(135%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-hi);
+      will-change: transform;
+      transition: box-shadow 0.4s var(--ease-out), background 0.4s var(--ease-out), top 0.4s var(--ease-out);
+    }
+    .navbar.is-scrolled {
+      background: rgba(15, 11, 8, 0.82);
+      box-shadow: 0 12px 40px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 var(--glass-hi);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.35rem;
+      letter-spacing: 0.04em;
+      color: var(--cream);
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--gold-soft);
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255, 255, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 60% 70%, rgba(212, 175, 55, 0.35), transparent 60%),
+        rgba(255, 255, 255, 0.04);
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.25);
+    }
+    .brand-mark svg { width: 20px; height: 20px; fill: var(--gold); }
+    .brand span { color: var(--gold); }
+
+    .nav-right { display: flex; align-items: center; gap: 10px; }
+
+    .lang-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 100px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-bright);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: all 0.3s var(--ease-out);
+    }
+    .lang-toggle:hover {
+      border-color: var(--gold-soft);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+    }
+    .lang-toggle svg { width: 15px; height: 15px; stroke: var(--gold); }
+
+    .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+
+    .nav-links a {
+      position: relative;
+      padding: 8px 14px;
+      border-radius: 100px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream-dim);
+      transition: color 0.3s ease, background 0.3s ease;
+    }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 3px;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transform: translateX(-50%);
+      transition: width 0.35s var(--ease-out);
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--cream); }
+    .nav-links a:hover::after,
+    .nav-links a.active::after { width: 60%; }
+
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: 1px solid var(--glass-border);
+      border-radius: 10px;
+      padding: 10px;
+    }
+    .nav-burger span { width: 18px; height: 1.5px; background: var(--cream); transition: transform 0.3s var(--ease-out), opacity 0.3s; }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    /* ---------- Layout ---------- */
+    main { position: relative; z-index: 1; }
+
+    section {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-snap-align: start;
+      padding: 120px 24px 96px;
+    }
+    .container { width: min(1140px, 100%); margin: 0 auto; }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .section-eyebrow::before { content: ""; width: 38px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.08;
+      letter-spacing: 0.01em;
+      margin-bottom: 20px;
+      color: var(--cream);
+      text-wrap: balance;
+    }
+    .section-title em { font-style: italic; color: var(--gold); }
+    .section-copy { max-width: 640px; color: var(--cream-dim); font-size: 1.02rem; }
+
+    /* ---------- Reveal on scroll ---------- */
+    [data-reveal] {
+      opacity: 0;
+      transform: translateY(42px);
+      transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+      will-change: transform, opacity;
+    }
+    [data-reveal="left"] { transform: translateX(-48px); }
+    [data-reveal="right"] { transform: translateX(48px); }
+    [data-reveal="zoom"] { transform: scale(0.94); }
+    [data-reveal].is-visible { opacity: 1; transform: none; }
+
+    /* ---------- Glass surfaces ----------
+       .glass         lightweight "fake" frost (gradients only, NO backdrop-filter),
+                      so many cards stay translucent without re-blurring the live
+                      WebGL canvas every frame.
+       .glass-blur    real backdrop-filter — only for the modal overlay panel. */
+    .glass,
+    .js-sheen { position: relative; }
+
+    .glass {
+      background:
+        radial-gradient(140% 110% at 18% 0%, rgba(255, 255, 255, 0.09), transparent 46%),
+        linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-hi);
+      overflow: hidden;
+    }
+
+    .glass-blur {
+      background: rgba(15, 11, 8, 0.6);
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
+    }
+
+    /* cursor-following sheen */
+    .js-sheen::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background: radial-gradient(230px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.09), transparent 45%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+      z-index: 2;
+    }
+    .js-sheen.sheen-on::after { opacity: 1; }
+
+    /* moving glass reflection streak (menu cards) */
+    .menu-card::before {
+      content: "";
+      position: absolute;
+      top: -60%;
+      left: -80%;
+      width: 55%;
+      height: 220%;
+      transform: rotate(20deg) translateX(-160%);
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.07), transparent);
+      transition: transform 1.1s var(--ease-out);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .menu-card:hover::before { transform: rotate(20deg) translateX(280%); }
+
+    /* ============================================================
+       HERO
+       ============================================================ */
+    #hero { text-align: center; align-items: center; justify-content: center; padding-top: 150px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      border-radius: 100px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: inset 0 1px 0 var(--glass-hi);
+      margin-bottom: 36px;
+    }
+    .hero-badge .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 12px var(--gold);
+      animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.6); opacity: 0.55; } }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-size: clamp(3.2rem, 9vw, 7rem);
+      line-height: 1.0;
+      letter-spacing: 0.005em;
+      max-width: 1000px;
+      margin: 0 auto 28px;
+      text-wrap: balance;
+    }
+    .hero-title .line-gold {
+      display: block;
+      font-style: italic;
+      background: linear-gradient(120deg, var(--gold-bright), #F5E0A0 45%, var(--gold));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-sub { max-width: 560px; margin: 0 auto 46px; color: var(--cream-dim); font-size: 1.06rem; }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 44px;
+      border-radius: 100px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bg-deep);
+      background: var(--gold-grad);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        0 0 0 1px rgba(212, 175, 55, 0.25),
+        0 12px 34px -10px rgba(212, 175, 55, 0.65),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      will-change: transform;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out), filter 0.35s;
+    }
+    .hero-cta:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.08);
+      box-shadow: 0 0 44px rgba(212, 175, 55, 0.55), 0 18px 46px -12px rgba(212, 175, 55, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+    .hero-cta:active { transform: translateY(0) scale(0.99); }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      color: var(--cream-faint);
+      font-size: 0.66rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+    .mouse { width: 24px; height: 38px; border: 1px solid var(--glass-hi); border-radius: 14px; display: flex; justify-content: center; padding-top: 7px; }
+    .mouse::after { content: ""; width: 3px; height: 8px; border-radius: 2px; background: var(--gold); animation: wheel 1.8s infinite var(--ease-out); }
+    @keyframes wheel { 0% { transform: translateY(0); opacity: 1; } 70% { transform: translateY(12px); opacity: 0; } 100% { transform: translateY(0); opacity: 0; } }
+
+    /* ============================================================
+       STORY
+       ============================================================ */
+    .story-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: stretch; }
+    .story-card { padding: 52px 50px; }
+    .story-card p { color: var(--cream-dim); font-size: 1.04rem; margin-bottom: 18px; }
+    .story-card p strong { color: var(--cream); font-weight: 500; }
+
+    .signature-line {
+      margin-top: 30px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.3rem;
+      color: var(--gold);
+    }
+    .signature-line::before { content: ""; width: 52px; height: 1px; background: linear-gradient(90deg, var(--gold), transparent); }
+
+    .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--glass-border); border-radius: 24px; overflow: hidden; }
+    .stat {
+      background: rgba(18, 13, 9, 0.55);
+      background-image: radial-gradient(140% 110% at 18% 0%, rgba(255, 255, 255, 0.07), transparent 46%);
+      padding: 40px 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      transition: background 0.4s ease;
+    }
+    .stat:hover { background: rgba(212, 175, 55, 0.07); }
+    .stat-number { font-family: var(--font-display); font-weight: 600; font-size: clamp(2.6rem, 4vw, 3.6rem); line-height: 1; color: var(--cream); }
+    .stat-number .suffix { font-size: 0.55em; color: var(--gold); margin-left: 2px; }
+    .stat-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--cream-dim); }
+
+    /* ============================================================
+       MENU
+       ============================================================ */
+    .menu-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+
+    .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+    .tab-btn {
+      padding: 11px 22px;
+      border-radius: 100px;
+      border: 1px solid var(--glass-border);
+      background: var(--glass-bg);
+      color: var(--cream-dim);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      transition: color 0.35s var(--ease-out), border-color 0.35s, box-shadow 0.35s, background 0.35s, transform 0.35s var(--ease-out);
+    }
+    .tab-btn:hover { color: var(--cream); border-color: var(--gold-soft); transform: translateY(-2px); }
+    .tab-btn.active { color: var(--bg-deep); background: var(--gold-grad); border-color: transparent; box-shadow: 0 8px 22px -8px rgba(212, 175, 55, 0.7); }
+
+    .menu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 40px; }
+
+    .menu-card {
+      padding: 38px 28px 28px;
+      border-radius: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      cursor: pointer;
+      will-change: transform;
+      transition: transform 0.5s var(--ease-out), box-shadow 0.5s var(--ease-out), border-color 0.5s;
+    }
+    .menu-card:hover {
+      transform: translateY(-12px) scale(1.015);
+      border-color: rgba(212, 175, 55, 0.45);
+      box-shadow: 0 34px 70px -22px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.18), inset 0 1px 0 var(--glass-hi);
+    }
+    .menu-card.is-filtering { animation: cardIn 0.55s var(--ease-out) both; }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(26px) scale(0.96); } to { opacity: 1; transform: none; } }
+
+    .micro-badge {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      z-index: 3;
+      font-size: 0.58rem;
+      font-weight: 800;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--bg-deep);
+      background: var(--gold-grad);
+      padding: 6px 13px;
+      border-radius: 100px;
+      box-shadow: 0 6px 18px -6px rgba(212, 175, 55, 0.6);
+    }
+
+    .menu-art {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 68% 74%, var(--gold-soft), transparent 58%),
+        rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.7);
+      transition: transform 0.5s var(--ease-out);
+    }
+    .menu-card:hover .menu-art { transform: scale(1.1) rotate(6deg); }
+    .menu-art svg { width: 42px; height: 42px; fill: none; stroke: var(--gold); stroke-width: 1.3; }
+
+    .menu-card h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.55rem; color: var(--cream); }
+    .menu-card .notes { font-size: 0.87rem; color: var(--cream-dim); flex: 1; }
+    .menu-card .notes em { color: var(--gold); font-style: italic; }
+
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--glass-border); }
+    .price { font-family: var(--font-display); font-size: 1.6rem; color: var(--gold); }
+
+    .view-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 100px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--cream);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--glass-border);
+      transition: color 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+    .view-btn:hover { color: var(--bg-deep); background: var(--gold-grad); border-color: transparent; box-shadow: 0 8px 22px -8px rgba(212, 175, 55, 0.7); }
+
+    /* ============================================================
+       BUILDER
+       ============================================================ */
+    .builder { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 26px; align-items: stretch; margin-top: 40px; }
+    .builder-controls { padding: 40px 44px; }
+
+    .builder-group { margin-bottom: 28px; }
+    .builder-group:last-child { margin-bottom: 0; }
+    .builder-group h4 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .builder-group h4::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 8px var(--gold); }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 9px 17px;
+      border-radius: 100px;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--cream-dim);
+      font-size: 0.82rem;
+      font-weight: 500;
+      transition: all 0.3s var(--ease-out);
+    }
+    .chip:hover { color: var(--cream); border-color: var(--gold-soft); transform: translateY(-2px); }
+    .chip.active { color: var(--bg-deep); background: var(--gold-grad); border-color: transparent; font-weight: 700; box-shadow: 0 8px 20px -8px rgba(212, 175, 55, 0.7); }
+    .chip .sub { display: block; font-size: 0.66rem; font-weight: 400; letter-spacing: 0.02em; opacity: 0.75; }
+
+    .builder-preview { padding: 40px 34px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center; }
+
+    .preview-cup-wrap { position: relative; }
+    .cup-svg { width: 170px; height: auto; filter: drop-shadow(0 22px 40px rgba(0, 0, 0, 0.55)); }
+    .steam { opacity: 0.45; animation: steam 3.2s ease-in-out infinite; }
+    @keyframes steam { 0%, 100% { opacity: 0.2; transform: translateY(0); } 50% { opacity: 0.55; transform: translateY(-4px); } }
+
+    .flavor-badge {
+      position: absolute;
+      top: -8px;
+      right: -26px;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bg-deep);
+      background: var(--gold-grad);
+      padding: 7px 14px;
+      border-radius: 100px;
+      box-shadow: 0 8px 20px -8px rgba(212, 175, 55, 0.8);
+    }
+
+    .preview-title { font-family: var(--font-display); font-size: 1.6rem; color: var(--cream); }
+    .preview-sub { font-size: 0.84rem; color: var(--cream-dim); font-style: italic; }
+
+    .price-tag { font-family: var(--font-display); font-weight: 700; font-size: 2.8rem; line-height: 1; color: var(--gold); }
+    .price-tag small { font-size: 0.4em; color: var(--cream-faint); font-family: var(--font-body); letter-spacing: 0.1em; }
+
+    .add-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 34px;
+      border-radius: 100px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bg-deep);
+      background: var(--gold-grad);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 10px 28px -10px rgba(212, 175, 55, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      will-change: transform;
+      transition: transform 0.35s var(--ease-out), box-shadow 0.35s, filter 0.35s;
+    }
+    .add-btn:hover { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 0 34px rgba(212, 175, 55, 0.5), 0 14px 34px -10px rgba(212, 175, 55, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.7); }
+
+    /* ============================================================
+       PROCESS
+       ============================================================ */
+    .pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 56px; position: relative; }
+    .pipeline::before { content: ""; position: absolute; top: 46px; left: 6%; right: 6%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold-soft) 12%, var(--gold-soft) 88%, transparent); }
+
+    .step { position: relative; text-align: center; padding: 0 10px; }
+    .step-num {
+      width: 92px;
+      height: 92px;
+      margin: 0 auto 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-display);
+      font-size: 1.9rem;
+      color: var(--gold);
+      background: rgba(15, 11, 8, 0.72);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 14px 34px -14px rgba(0, 0, 0, 0.75), 0 0 0 6px rgba(212, 175, 55, 0.05);
+      position: relative;
+      z-index: 1;
+      will-change: transform;
+      transition: transform 0.45s var(--ease-out), box-shadow 0.45s, border-color 0.45s;
+    }
+    .step:hover .step-num { transform: translateY(-6px) scale(1.05); border-color: var(--gold-soft); box-shadow: 0 18px 42px -14px rgba(0, 0, 0, 0.8), 0 0 26px rgba(212, 175, 55, 0.25); }
+    .step h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.32rem; margin-bottom: 8px; color: var(--cream); }
+    .step p { font-size: 0.88rem; color: var(--cream-dim); max-width: 220px; margin: 0 auto; }
+
+    /* ============================================================
+       FOOTER
+       ============================================================ */
+    #contact { justify-content: flex-end; padding-bottom: 26px; }
+    .footer-glass { width: min(1140px, 100%); margin: 0 auto; border-radius: 28px; padding: 52px 56px 40px; }
+
+    .footer-top { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 44px; padding-bottom: 40px; }
+    .footer-brand { display: flex; flex-direction: column; gap: 16px; }
+    .footer-brand p { color: var(--cream-dim); font-size: 0.94rem; max-width: 300px; }
+
+    .footer-col h4 { font-size: 0.74rem; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+    .footer-col li { display: flex; align-items: center; gap: 10px; font-size: 0.92rem; color: var(--cream-dim); }
+    .footer-col li svg { width: 15px; height: 15px; stroke: var(--gold); flex-shrink: 0; }
+    .footer-col a { color: var(--cream-dim); transition: color 0.3s, transform 0.3s; display: inline-block; }
+    .footer-col a:hover { color: var(--gold); transform: translateX(3px); }
+
+    .socials { display: flex; gap: 12px; }
+    .socials a { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.04); transition: transform 0.35s var(--ease-out), border-color 0.35s, box-shadow 0.35s; }
+    .socials a svg { width: 17px; height: 17px; stroke: var(--cream); transition: stroke 0.35s; }
+    .socials a:hover { transform: translateY(-4px); border-color: var(--gold-soft); box-shadow: 0 10px 24px -8px rgba(212, 175, 55, 0.4); }
+    .socials a:hover svg { stroke: var(--gold); }
+
+    .footer-bottom { border-top: 1px solid var(--glass-border); padding-top: 26px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: rgba(245, 230, 211, 0.4); letter-spacing: 0.06em; }
+    .footer-bottom .to-top { display: inline-flex; align-items: center; gap: 8px; color: var(--gold); font-weight: 600; text-transform: uppercase; letter-spacing: 0.2em; font-size: 0.7rem; }
+
+    /* ============================================================
+       MODAL
+       ============================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      display: grid;
+      place-items: center;
+      padding: 22px;
+      background: rgba(10, 7, 5, 0.55);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.4s ease, visibility 0.4s;
+    }
+    .modal-overlay.open { opacity: 1; visibility: visible; }
+
+    .modal {
+      width: min(560px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 40px;
+      border-radius: 26px;
+      transform: translateY(26px) scale(0.98);
+      transition: transform 0.45s var(--ease-out);
+    }
+    .modal-overlay.open .modal { transform: none; }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 5;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--glass-border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--cream);
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: border-color 0.3s, background 0.3s, transform 0.3s;
+    }
+    .modal-close:hover { border-color: var(--gold-soft); background: rgba(212, 175, 55, 0.15); transform: rotate(90deg); }
+
+    .modal-hero { display: flex; align-items: center; gap: 20px; margin-bottom: 24px; }
+    .modal-art { width: 84px; height: 84px; flex-shrink: 0; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 32% 28%, rgba(255, 255, 255, 0.16), transparent 42%), radial-gradient(circle at 68% 74%, var(--gold-soft), transparent 58%), rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); box-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.7); }
+    .modal-art svg { width: 40px; height: 40px; fill: none; stroke: var(--gold); stroke-width: 1.3; }
+    .modal-hero h3 { font-family: var(--font-display); font-size: 1.9rem; color: var(--cream); line-height: 1.1; }
+    .modal-hero .tagline { color: var(--cream-dim); font-size: 0.9rem; font-style: italic; }
+
+    .modal-section { margin-bottom: 22px; }
+    .modal-section h5 { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .tasting-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tasting-chips span { font-size: 0.8rem; color: var(--cream); padding: 7px 14px; border-radius: 100px; border: 1px solid var(--glass-border); background: rgba(255, 255, 255, 0.04); }
+    .origin-line { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; color: var(--cream-dim); }
+    .origin-line b { color: var(--cream); font-weight: 600; }
+
+    .meter { display: flex; gap: 6px; align-items: flex-end; height: 26px; }
+    .meter span { width: 14px; border-radius: 3px; background: rgba(255, 255, 255, 0.08); transition: background 0.3s; }
+    .meter span.on { background: var(--gold-grad); box-shadow: 0 0 10px rgba(212, 175, 55, 0.5); }
+
+    .nutrition { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .nutrition div { background: rgba(255, 255, 255, 0.04); border: 1px solid var(--glass-border); border-radius: 14px; padding: 13px 8px; text-align: center; }
+    .nutrition b { display: block; font-family: var(--font-display); font-size: 1.25rem; color: var(--gold); line-height: 1.2; }
+    .nutrition small { font-size: 0.62rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream-faint); }
+
+    .modal-footer { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; border-top: 1px solid var(--glass-border); }
+    .modal-price { font-family: var(--font-display); font-size: 2rem; color: var(--gold); }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 1400;
+      max-width: 320px;
+      padding: 15px 22px;
+      border-radius: 16px;
+      background: rgba(15, 11, 8, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--gold-soft);
+      color: var(--cream);
+      box-shadow: 0 18px 40px -12px rgba(0, 0, 0, 0.75), 0 0 0 1px rgba(212, 175, 55, 0.1);
+      transform: translateY(24px);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.45s var(--ease-out), opacity 0.45s;
+    }
+    .toast.show { transform: none; opacity: 1; }
+    .toast b { color: var(--gold); font-weight: 700; }
+
+    /* ============================================================
+       RESPONSIVE
+       ============================================================ */
+    @media (max-width: 1180px) { .nav-links a { padding: 8px 10px; font-size: 0.72rem; letter-spacing: 0.08em; } }
+
+    @media (max-width: 1024px) {
+      .menu-grid { grid-template-columns: repeat(2, 1fr); }
+      .pipeline { grid-template-columns: repeat(2, 1fr); row-gap: 40px; }
+      .pipeline::before { display: none; }
+    }
+
+    @media (max-width: 900px) {
+      .story-grid { grid-template-columns: 1fr; }
+      .builder { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      :root { --blur: 12px; }
+
+      .nav-links {
+        position: fixed;
+        top: 82px;
+        right: 18px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 2px;
+        padding: 18px 20px;
+        border-radius: 20px;
+        background: rgba(15, 11, 8, 0.94);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        box-shadow: var(--shadow-card);
+        opacity: 0;
+        transform: translateY(-12px);
+        pointer-events: none;
+        transition: opacity 0.35s var(--ease-out), transform 0.35s var(--ease-out);
+      }
+      .nav-links.open { opacity: 1; transform: none; pointer-events: auto; }
+      .nav-burger { display: flex; }
+      .footer-top { grid-template-columns: 1fr; }
+      .story-card, .builder-controls, .builder-preview { padding: 32px 26px; }
+      .menu-head { flex-direction: column; align-items: flex-start; }
+      .brand { font-size: 1.15rem; }
+    }
+
+    @media (max-width: 560px) {
+      .menu-grid { grid-template-columns: 1fr; }
+      .pipeline { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+      .footer-glass { padding: 34px 24px 26px; }
+      section { padding: 104px 18px 72px; }
+      .nutrition { grid-template-columns: repeat(2, 1fr); }
+      .lang-toggle { padding: 8px 11px; font-size: 0.66rem; }
+    }
+
+    @media (hover: none) { .js-sheen::after { display: none; } }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed 3D background canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Floating glass navbar -->
+  <header class="navbar" id="navbar">
+    <a href="#hero" class="brand" aria-label="Glass Coffee Co. home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 4.6 5 8c0 2 1.3 3.6 2.4 5C8.6 14.4 9 15.4 9 16.5c0 2.1 1.4 3.5 3 3.5s3-1.4 3-3.5c0-1.1.4-2.1 1.6-3.5C17.7 11.6 19 10 19 8c0-3.4-3-6-7-6zm0 2.2c1 0 1.8.9 1.8 2S13 8 12 8s-1.8-.9-1.8-2 .8-1.8 1.8-1.8z"/></svg>
+      </span>
+      Glass Coffee<span> Co.</span>
+    </a>
+
+    <nav aria-label="Primary">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#hero" class="active" data-i18n="nav.home">Home</a></li>
+        <li><a href="#story" data-i18n="nav.story">Story</a></li>
+        <li><a href="#menu" data-i18n="nav.menu">Menu</a></li>
+        <li><a href="#builder" data-i18n="nav.builder">Builder</a></li>
+        <li><a href="#process" data-i18n="nav.process">Process</a></li>
+        <li><a href="#contact" data-i18n="nav.visit">Visit</a></li>
+      </ul>
+    </nav>
+
+    <div class="nav-right">
+      <button class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+        RU
+      </button>
+      <button class="nav-burger" id="nav-burger" aria-label="Toggle menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1 · HERO -->
+    <section id="hero">
+      <div class="container">
+        <span class="hero-badge" data-reveal>
+          <span class="dot" aria-hidden="true"></span>
+          <span data-i18n="hero.badge">Est. 2016 — Single Origin</span>
+        </span>
+
+        <h1 class="hero-title" data-reveal>
+          <span data-i18n="hero.t1">Crafted in Silence,</span>
+          <span class="line-gold" data-i18n="hero.t2">Brewed to Perfection.</span>
+        </h1>
+
+        <p class="hero-sub" data-reveal="left" data-i18n="hero.sub">
+          A translucent ritual of patience and heat. Each bean is roasted slowly,
+          at the exact edge of darkness, so every cup carries its own light.
+        </p>
+
+        <div data-reveal="zoom">
+          <a href="#menu" class="hero-cta">
+            <span data-i18n="hero.cta">Explore the Roast</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <div class="mouse"></div>
+        <span data-i18n="hero.scroll">Scroll</span>
+      </div>
+    </section>
+
+    <!-- 2 · STORY -->
+    <section id="story">
+      <div class="container">
+        <div class="section-eyebrow" data-reveal data-i18n="story.eyebrow">Our Philosophy</div>
+
+        <div class="story-grid">
+          <article class="glass story-card js-sheen" data-reveal="left">
+            <h2 class="section-title"><span data-i18n="story.t1">The Art of </span><em data-i18n="story.t2">Silent Roasting</em></h2>
+            <p data-i18n="story.p1">
+              Coffee is not made with heat alone — it is made with
+              <strong>attention</strong>. At Glass Coffee Co. we abandon the noisy,
+              hurried roasts of industrial machines and return to the old rhythm:
+              <strong>low heat, slow development, total silence.</strong>
+            </p>
+            <p data-i18n="story.p2">
+              Our roaster is hand-turned. We listen for the first crack as musicians
+              listen for a note — then we pull the batch a heartbeat later than the
+              crowd would dare, unlocking caramel depth without burning away the
+              clarity of the bean.
+            </p>
+            <p data-i18n="story.p3">
+              The result is a cup that tastes like the room it was roasted in:
+              quiet, warm, and honest.
+            </p>
+            <div class="signature-line" data-i18n="story.sig">— The Glass Roastmasters</div>
+          </article>
+
+          <div class="stats" data-reveal="right">
+            <div class="stat js-sheen">
+              <div class="stat-number"><span class="counter" data-target="100">0</span><span class="suffix">%</span></div>
+              <div class="stat-label" data-i18n="stats.arabica">Arabica Only</div>
+            </div>
+            <div class="stat js-sheen">
+              <div class="stat-number"><span class="counter" data-target="92">0</span><span class="suffix">+</span></div>
+              <div class="stat-label" data-i18n="stats.cupping">Cupping Score</div>
+            </div>
+            <div class="stat js-sheen">
+              <div class="stat-number"><span class="counter" data-target="72">0</span><span class="suffix">h</span></div>
+              <div class="stat-label" data-i18n="stats.roasttime">Slow Roast Time</div>
+            </div>
+            <div class="stat js-sheen">
+              <div class="stat-number"><span class="counter" data-target="14">0</span><span class="suffix"></span></div>
+              <div class="stat-label" data-i18n="stats.origins">Origin Countries</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · MENU -->
+    <section id="menu">
+      <div class="container">
+        <div class="section-eyebrow" data-reveal data-i18n="menu.eyebrow">The Glass Collection</div>
+
+        <div class="menu-head">
+          <h2 class="section-title" data-reveal><span data-i18n="menu.t1">Signature </span><em data-i18n="menu.t2">Roasts</em></h2>
+          <div class="filter-tabs" id="filter-tabs" role="tablist" aria-label="Filter menu" data-reveal="right"></div>
+        </div>
+
+        <div class="menu-grid" id="menu-grid" data-reveal></div>
+      </div>
+    </section>
+
+    <!-- 4 · BUILDER -->
+    <section id="builder">
+      <div class="container">
+        <div class="section-eyebrow" data-reveal data-i18n="builder.eyebrow">Atelier</div>
+        <h2 class="section-title" data-reveal><span data-i18n="builder.t1">Build Your </span><em data-i18n="builder.t2">Glass</em></h2>
+        <p class="section-copy" data-reveal="left" data-i18n="builder.copy">
+          Compose your cup in real time — choose the origin, roast, milk base and
+          flavor shot, and watch the price and preview update instantly.
+        </p>
+
+        <div class="builder">
+          <div class="glass builder-controls js-sheen" data-reveal="left">
+            <div class="builder-group">
+              <h4 data-i18n="builder.origin">Bean Origin</h4>
+              <div class="chips" id="builder-origin" role="radiogroup" aria-label="Bean origin"></div>
+            </div>
+            <div class="builder-group">
+              <h4 data-i18n="builder.roast">Roast Level</h4>
+              <div class="chips" id="builder-roast" role="radiogroup" aria-label="Roast level"></div>
+            </div>
+            <div class="builder-group">
+              <h4 data-i18n="builder.milk">Milk Base</h4>
+              <div class="chips" id="builder-milk" role="radiogroup" aria-label="Milk base"></div>
+            </div>
+            <div class="builder-group">
+              <h4 data-i18n="builder.flavor">Flavor Shot</h4>
+              <div class="chips" id="builder-flavor" role="radiogroup" aria-label="Flavor shot"></div>
+            </div>
+          </div>
+
+          <div class="glass builder-preview js-sheen" data-reveal="right">
+            <div class="preview-cup-wrap">
+              <svg class="cup-svg" viewBox="0 0 150 176" aria-hidden="true">
+                <defs>
+                  <linearGradient id="liquidGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#4a2c14"/>
+                    <stop offset="1" stop-color="#1f1107"/>
+                  </linearGradient>
+                  <linearGradient id="cupGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="rgba(255,255,255,0.14)"/>
+                    <stop offset="1" stop-color="rgba(255,255,255,0.02)"/>
+                  </linearGradient>
+                </defs>
+                <path d="M46 46 L39 130 Q39 146 51 146 L99 146 Q111 146 111 130 L104 46 Z"
+                      fill="url(#cupGrad)" stroke="rgba(255,255,255,0.22)" stroke-width="1.2"/>
+                <path id="liquidPath"
+                      d="M48 53 L42 127 Q42 141 51 141 L99 141 Q108 141 108 127 L102 53 Z"
+                      fill="url(#liquidGrad)"/>
+                <ellipse id="milkSwirl" cx="75" cy="112" rx="27" ry="9" fill="rgba(245,230,211,0.55)" opacity="0"/>
+                <path d="M104 63 Q133 63 133 86 Q133 108 104 107" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="5" stroke-linecap="round"/>
+                <ellipse cx="75" cy="155" rx="56" ry="7" fill="rgba(255,255,255,0.05)" stroke="rgba(255,255,255,0.14)"/>
+                <g class="steam" fill="none" stroke="rgba(245,230,211,0.4)" stroke-width="2.5" stroke-linecap="round">
+                  <path d="M61 34 q6 -10 0 -19"/>
+                  <path d="M75 31 q6 -10 0 -19"/>
+                  <path d="M89 34 q6 -10 0 -19"/>
+                </g>
+              </svg>
+              <span class="flavor-badge" id="flavor-badge">Pure</span>
+            </div>
+
+            <div>
+              <div class="preview-title" id="preview-title">Yirgacheffe</div>
+              <div class="preview-sub" id="preview-sub">A light, floral cup, poured black.</div>
+            </div>
+
+            <div class="price-tag"><small>$</small><span id="preview-price">4.00</span></div>
+
+            <button class="add-btn" id="builder-add">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              <span data-i18n="builder.add">Add to Order</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 · PROCESS -->
+    <section id="process">
+      <div class="container">
+        <div class="section-eyebrow" data-reveal data-i18n="process.eyebrow">The Extraction Ritual</div>
+        <h2 class="section-title" data-reveal><span data-i18n="process.t1">From Bean to </span><em data-i18n="process.t2">Glass</em></h2>
+
+        <div class="pipeline">
+          <div class="step js-sheen" data-reveal>
+            <div class="step-num">01</div>
+            <h3 data-i18n="process.s1t">Harvest</h3>
+            <p data-i18n="process.s1d">Hand-picked cherries at peak altitude, fermented slowly for twelve days.</p>
+          </div>
+          <div class="step js-sheen" data-reveal>
+            <div class="step-num">02</div>
+            <h3 data-i18n="process.s2t">Silent Roast</h3>
+            <p data-i18n="process.s2d">Low-heat development in near silence, pulled one heartbeat past first crack.</p>
+          </div>
+          <div class="step js-sheen" data-reveal>
+            <div class="step-num">03</div>
+            <h3 data-i18n="process.s3t">Grind</h3>
+            <p data-i18n="process.s3d">Burr-milled to spec seconds before brew to seal every aromatic compound.</p>
+          </div>
+          <div class="step js-sheen" data-reveal>
+            <div class="step-num">04</div>
+            <h3 data-i18n="process.s4t">Extraction</h3>
+            <p data-i18n="process.s4d">Precise water, temperature, and time — extracted into a clear glass of light.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 · FOOTER / LOCATION -->
+    <section id="contact">
+      <div class="footer-glass glass js-sheen" data-reveal="zoom">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a href="#hero" class="brand">
+              <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 4.6 5 8c0 2 1.3 3.6 2.4 5C8.6 14.4 9 15.4 9 16.5c0 2.1 1.4 3.5 3 3.5s3-1.4 3-3.5c0-1.1.4-2.1 1.6-3.5C17.7 11.6 19 10 19 8c0-3.4-3-6-7-6zm0 2.2c1 0 1.8.9 1.8 2S13 8 12 8s-1.8-.9-1.8-2 .8-1.8 1.8-1.8z"/></svg>
+              </span>
+              Glass Coffee<span> Co.</span>
+            </a>
+            <p data-i18n="foot.blurb">
+              A slow-roastery and pour-over bar hidden in the old glasshouse
+              district. Come watch the silence work.
+            </p>
+            <div class="socials" aria-label="Social links">
+              <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="0.8"/></svg></a>
+              <a href="#" aria-label="X"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+              <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M14 8h3V4h-3a5 5 0 0 0-5 5v3H6v4h3v6h4v-6h3l1-4h-4V9a1 1 0 0 1 1-1z"/></svg></a>
+              <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12c0-4 1-6 9-6s9 2 9 6-1 6-9 6-9-2-9-6z"/><path d="M10.5 9.5v5l4.5-2.5z"/></svg></a>
+            </div>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="foot.visit">Visit</h4>
+            <ul>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-5.4-7-11a7 7 0 0 1 14 0c0 5.6-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+                <span data-i18n="foot.address">14 Frosted Lane, Glasshouse District</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h5l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v5a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/></svg>
+                <span data-i18n="foot.phone">+1 (555) 014-2026</span>
+              </li>
+              <li>
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                <a href="mailto:hello@glasscoffee.co">hello@glasscoffee.co</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h4 data-i18n="foot.hours">Hours</h4>
+            <ul>
+              <li data-i18n="foot.h1">Mon — Fri · 7:00 — 19:00</li>
+              <li data-i18n="foot.h2">Saturday · 8:00 — 22:00</li>
+              <li data-i18n="foot.h3">Sunday · Roast &amp; Rest</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span data-i18n="foot.copyright">© 2026 Glass Coffee Co. — Crafted in silence.</span>
+          <a href="#hero" class="to-top">
+            <span data-i18n="foot.top">Back to top</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Quick View Modal -->
+  <div class="modal-overlay" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-name" aria-hidden="true">
+    <div class="glass glass-blur modal js-sheen" id="modal-panel">
+      <button class="modal-close" id="modal-close" aria-label="Close quick view">&times;</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Three.js via CDN -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+
+  <script type="module">
+    /* ============================================================
+       3D SCENE — Authentic procedural coffee bean
+       ============================================================ */
+    import * as THREE from "three";
+    import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+
+    const canvas = document.getElementById("bg-canvas");
+
+    const scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0f0b08, 0.03);
+
+    const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 7.5);
+
+    const renderer = new THREE.WebGLRenderer({
+      canvas,
+      antialias: true,
+      alpha: true,
+      powerPreference: "high-performance",
+    });
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+
+    /* ---------- Procedural bump grain (noise canvas) ---------- */
+    function makeGrainTexture(size = 128, cells = 9) {
+      const c = document.createElement("canvas");
+      c.width = c.height = size;
+      const ctx = c.getContext("2d");
+      const img = ctx.createImageData(size, size);
+      const grid = new Float32Array((cells + 1) * (cells + 1));
+      for (let i = 0; i < grid.length; i++) grid[i] = Math.random();
+      const d = img.data;
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const gx = (x / (size - 1)) * cells;
+          const gy = (y / (size - 1)) * cells;
+          const x0 = Math.floor(gx), y0 = Math.floor(gy);
+          const fx = gx - x0, fy = gy - y0;
+          const v00 = grid[y0 * (cells + 1) + x0];
+          const v10 = grid[y0 * (cells + 1) + x0 + 1];
+          const v01 = grid[(y0 + 1) * (cells + 1) + x0];
+          const v11 = grid[(y0 + 1) * (cells + 1) + x0 + 1];
+          const a = v00 + (v10 - v00) * fx;
+          const b = v01 + (v11 - v01) * fx;
+          const val = (a + (b - a) * fy) * 110 + 96;
+          const i = (y * size + x) * 4;
+          d[i] = d[i + 1] = d[i + 2] = val;
+          d[i + 3] = 255;
+        }
+      }
+      ctx.putImageData(img, 0, 0);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      return tex;
+    }
+
+    /* ---------- Authentic coffee bean geometry ----------
+       Elliptical body, pinched tapered tips, flat side with a deep
+       organic center crease (the iconic Arabica cleft).
+       u = angle around the length axis, v = position along the long axis (z). */
+    function createBeanGeometry(opts = {}) {
+      const halfLength = opts.halfLength ?? 1.5;
+      const halfWidth = opts.halfWidth ?? 0.95;
+      const halfHeight = opts.halfHeight ?? 0.62;
+      const grooveDepth = opts.grooveDepth ?? 0.52;
+      const grooveWidth = opts.grooveWidth ?? 0.5;
+      const segments = opts.segments ?? 56;
+      const rings = opts.rings ?? 40;
+
+      const positions = [];
+      const uvs = [];
+      const indices = [];
+
+      for (let j = 0; j <= rings; j++) {
+        const v = (j / rings) * 2 - 1;
+        const z = v * halfLength;
+        const taper = Math.pow(Math.max(0, 1 - v * v), 0.72);
+        const profile = (1 - 0.1 * v * v) * taper;
+        const gz = Math.max(0, 1 - v * v);
+
+        for (let i = 0; i <= segments; i++) {
+          const u = (i / segments) * Math.PI * 2;
+          const c = Math.cos(u);
+          const s = Math.sin(u);
+
+          let x = c * halfWidth * profile;
+          let y = s * halfHeight * profile;
+
+          const d = Math.atan2(Math.abs(c), Math.max(-s, 0));
+          const groove = Math.exp(-Math.pow(d / grooveWidth, 2)) * gz;
+          y += groove * grooveDepth * profile * (0.55 + 0.45 * profile);
+
+          positions.push(x, y, z);
+          uvs.push(i / segments, (v + 1) / 2);
+        }
+      }
+
+      for (let j = 0; j < rings; j++) {
+        for (let i = 0; i < segments; i++) {
+          const a = j * (segments + 1) + i;
+          const b = a + segments + 1;
+          indices.push(a, b, a + 1, b, b + 1, a + 1);
+        }
+      }
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      geo.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(indices);
+      geo.computeVertexNormals();
+      return geo;
+    }
+
+    /* ---------- Materials ---------- */
+    const bumpTex = makeGrainTexture();
+    const beanMat = new THREE.MeshPhysicalMaterial({
+      color: 0x2a1810,
+      roughness: 0.52,
+      metalness: 0.06,
+      clearcoat: 0.35,
+      clearcoatRoughness: 0.32,
+      bumpMap: bumpTex,
+      bumpScale: 0.55,
+      envMapIntensity: 0.85,
+    });
+
+    const satMat = new THREE.MeshPhysicalMaterial({
+      color: 0x2a1810,
+      roughness: 0.55,
+      metalness: 0.05,
+      clearcoat: 0.3,
+      clearcoatRoughness: 0.35,
+      bumpMap: bumpTex,
+      bumpScale: 0.5,
+      envMapIntensity: 0.8,
+    });
+
+    /* ---------- Hero bean ---------- */
+    const beanGroup = new THREE.Group();
+    const beanGeo = createBeanGeometry();
+    const bean = new THREE.Mesh(beanGeo, beanMat);
+    beanGroup.add(bean);
+
+    const BASE_X = -0.42;
+    beanGroup.rotation.x = BASE_X;
+    beanGroup.rotation.z = -0.16;
+    scene.add(beanGroup);
+
+    /* ---------- Orbiting satellite beans ---------- */
+    const satellites = [];
+    const satGeo = createBeanGeometry({ halfLength: 0.34, halfWidth: 0.22, halfHeight: 0.15, grooveDepth: 0.13, segments: 32, rings: 20 });
+    const satSpecs = [
+      { r: 3.1, ang: 0.0, y: 1.35, s: 0.75, spd: 0.10 },
+      { r: 3.3, ang: 2.1, y: -1.15, s: 0.6, spd: -0.07 },
+      { r: 2.6, ang: 4.0, y: 2.0, s: 0.5, spd: 0.14 },
+    ];
+    satSpecs.forEach((spec) => {
+      const m = new THREE.Mesh(satGeo, satMat);
+      m.scale.setScalar(spec.s);
+      m.position.set(Math.cos(spec.ang) * spec.r, spec.y, Math.sin(spec.ang) * spec.r - 1);
+      m.rotation.set(0.4 + Math.random(), spec.ang, 0.2);
+      m.userData = spec;
+      scene.add(m);
+      satellites.push(m);
+    });
+
+    /* ---------- Lighting ---------- */
+    scene.add(new THREE.AmbientLight(0xd9c9a8, 0.35));
+
+    const keyLight = new THREE.DirectionalLight(0xffe8c2, 2.0);
+    keyLight.position.set(5, 6, 6);
+    scene.add(keyLight);
+
+    const goldSpot = new THREE.SpotLight(0xd4af37, 26, 14, Math.PI / 5, 0.55, 1.2);
+    goldSpot.position.set(-4, 5, 5);
+    scene.add(goldSpot, goldSpot.target);
+
+    const rim = new THREE.DirectionalLight(0x8a5a2a, 0.9);
+    rim.position.set(-4, -2, -4);
+    scene.add(rim);
+
+    const fill = new THREE.DirectionalLight(0x6f8fb2, 0.45);
+    fill.position.set(-3, -3, 2);
+    scene.add(fill);
+
+    /* ---------- Environment reflections (studio room) ---------- */
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+    scene.environment = envTex;
+    pmrem.dispose();
+
+    /* ---------- Gold dust ---------- */
+    const dustCount = 130;
+    const dustGeo = new THREE.BufferGeometry();
+    const dpos = new Float32Array(dustCount * 3);
+    for (let i = 0; i < dustCount; i++) {
+      dpos[i * 3] = (Math.random() - 0.5) * 18;
+      dpos[i * 3 + 1] = (Math.random() - 0.5) * 12;
+      dpos[i * 3 + 2] = (Math.random() - 0.5) * 8 - 2;
+    }
+    dustGeo.setAttribute("position", new THREE.BufferAttribute(dpos, 3));
+    const dustMat = new THREE.PointsMaterial({ color: 0xd4af37, size: 0.035, transparent: true, opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false });
+    const dust = new THREE.Points(dustGeo, dustMat);
+    scene.add(dust);
+
+    /* ============================================================
+       PERFORMANCE GOVERNOR — fully pause when idle/hidden
+       ============================================================ */
+    let active = document.visibilityState !== "hidden";
+    let renderingOn = true;
+    let idleTimer = null;
+    const IDLE_MS = 1400;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function armIdle() {
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(() => { renderingOn = false; }, IDLE_MS);
+    }
+    function wake() {
+      if (!renderingOn) { renderingOn = true; lastFrame = performance.now(); }
+      armIdle();
+    }
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("pointermove", wake, { passive: true });
+    document.addEventListener("visibilitychange", () => {
+      active = document.visibilityState !== "hidden";
+      if (active) wake(); else renderingOn = false;
+    });
+
+    /* ---------- Scroll-reactive bean targets ---------- */
+    const docMax = () => Math.max(document.documentElement.scrollHeight, document.body.scrollHeight, window.innerHeight);
+    let targetRotY = 0;
+    let targetRotX = BASE_X;
+    let targetScale = 1;
+    let targetCamZ = 7.5;
+    let parX = 0, parY = 0, curParX = 0, curParY = 0;
+
+    function updateScrollTargets() {
+      const p = Math.min(Math.max(window.scrollY / Math.max(docMax() - window.innerHeight, 1), 0), 1);
+      targetRotY = p * Math.PI * 2;
+      targetRotX = BASE_X + p * 0.8;
+      targetScale = 1 + p * 0.16;
+      targetCamZ = 7.5 + p * 1.2;
+    }
+    window.addEventListener("scroll", updateScrollTargets, { passive: true });
+    window.addEventListener("pointermove", (e) => {
+      parX = (e.clientX / window.innerWidth - 0.5) * 2;
+      parY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+
+    let curRotX = BASE_X;
+    let curRotY = 0;
+    let curScale = 1;
+    let curCamZ = 7.5;
+    let lastFrame = performance.now();
+
+    const smooth = (a, b, dt, k) => a + (b - a) * (1 - Math.exp(-k * dt));
+
+    function tick(dt, now) {
+      curRotX = smooth(curRotX, targetRotX, dt, 6);
+      curRotY = smooth(curRotY, targetRotY, dt, 6);
+      curScale = smooth(curScale, targetScale, dt, 4);
+      curCamZ = smooth(curCamZ, targetCamZ, dt, 3);
+      camera.position.z = curCamZ;
+
+      targetRotY += dt * 0.05;
+      beanGroup.rotation.x = curRotX + Math.sin(now * 0.0004) * 0.02;
+      beanGroup.rotation.y = curRotY + Math.sin(now * 0.0003) * 0.02;
+      beanGroup.rotation.z = -0.16 + Math.sin(now * 0.00035) * 0.05;
+      beanGroup.scale.setScalar(curScale);
+
+      curParX = smooth(curParX, parX, dt, 4);
+      curParY = smooth(curParY, parY, dt, 4);
+      beanGroup.position.x = curParX * 0.35;
+      beanGroup.position.y = curParY * 0.22 + Math.sin(now * 0.0006) * 0.1;
+
+      satellites.forEach((m) => {
+        const sp = m.userData;
+        sp.ang += dt * sp.spd;
+        m.position.x = Math.cos(sp.ang) * sp.r;
+        m.position.z = Math.sin(sp.ang) * sp.r - 1;
+        m.rotation.y += dt * 0.3;
+      });
+
+      if (!reduceMotion) {
+        dust.rotation.y = now * 0.00002;
+        dust.position.y = (now * 0.00006) % 2;
+        goldSpot.intensity = 26 + Math.sin(now * 0.0016) * 6;
+      }
+    }
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      if (!active || !renderingOn) {
+        lastFrame = now;
+        return;
+      }
+      const dt = Math.min((now - lastFrame) / 1000, 0.05);
+      lastFrame = now;
+      tick(dt, now);
+      renderer.render(scene, camera);
+    }
+
+    window.addEventListener("resize", () => {
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
+    });
+
+    updateScrollTargets();
+    requestAnimationFrame(frame);
+  </script>
+
+  <script>
+    /* ============================================================
+       INTERNATIONALISATION — dictionaries (EN / RU)
+       ============================================================ */
+    const I18N = {
+      en: {
+        "nav.home": "Home", "nav.story": "Story", "nav.menu": "Menu", "nav.builder": "Builder", "nav.process": "Process", "nav.visit": "Visit",
+        "hero.badge": "Est. 2016 — Single Origin",
+        "hero.t1": "Crafted in Silence,", "hero.t2": "Brewed to Perfection.",
+        "hero.sub": "A translucent ritual of patience and heat. Each bean is roasted slowly, at the exact edge of darkness, so every cup carries its own light.",
+        "hero.cta": "Explore the Roast", "hero.scroll": "Scroll",
+        "story.eyebrow": "Our Philosophy",
+        "story.t1": "The Art of ", "story.t2": "Silent Roasting",
+        "story.p1": "Coffee is not made with heat alone — it is made with <strong>attention</strong>. At Glass Coffee Co. we abandon the noisy roasts of industrial machines and return to the old rhythm: <strong>low heat, slow development, total silence.</strong>",
+        "story.p2": "Our roaster is hand-turned. We listen for the first crack as musicians listen for a note — then we pull the batch a heartbeat later than the crowd would dare, unlocking caramel depth without burning away the clarity of the bean.",
+        "story.p3": "The result is a cup that tastes like the room it was roasted in: quiet, warm, and honest.",
+        "story.sig": "— The Glass Roastmasters",
+        "stat.arabica": "Arabica Only", "stat.cupping": "Cupping Score", "stat.roasttime": "Slow Roast Time", "stat.origins": "Origin Countries",
+        "menu.eyebrow": "The Glass Collection", "menu.t1": "Signature ", "menu.t2": "Roasts",
+        "menu.view": "Quick View",
+        "builder.eyebrow": "Atelier", "builder.t1": "Build Your ", "builder.t2": "Glass",
+        "builder.copy": "Compose your cup in real time — choose the origin, roast, milk base and flavor shot, and watch the price and preview update instantly.",
+        "builder.origin": "Bean Origin", "builder.roast": "Roast Level", "builder.milk": "Milk Base", "builder.flavor": "Flavor Shot",
+        "builder.add": "Add to Order",
+        "builder.desc_black": " black", "builder.on": " on ", "builder.plus": " + ", "builder.pure": "Pure",
+        "builder.toast": "crafted for you",
+        "process.eyebrow": "The Extraction Ritual", "process.t1": "From Bean to ", "process.t2": "Glass",
+        "process.s1t": "Harvest", "process.s2t": "Silent Roast", "process.s3t": "Grind", "process.s4t": "Extraction",
+        "process.s1d": "Hand-picked cherries at peak altitude, fermented slowly for twelve days.",
+        "process.s2d": "Low-heat development in near silence, pulled one heartbeat past first crack.",
+        "process.s3d": "Burr-milled to spec seconds before brew to seal every aromatic compound.",
+        "process.s4d": "Precise water, temperature, and time — extracted into a clear glass of light.",
+        "foot.blurb": "A slow-roastery and pour-over bar hidden in the old glasshouse district. Come watch the silence work.",
+        "foot.visit": "Visit", "foot.address": "14 Frosted Lane, Glasshouse District", "foot.phone": "+1 (555) 014-2026",
+        "foot.hours": "Hours", "foot.h1": "Mon — Fri · 7:00 — 19:00", "foot.h2": "Saturday · 8:00 — 22:00", "foot.h3": "Sunday · Roast &amp; Rest",
+        "foot.copyright": "© 2026 Glass Coffee Co. — Crafted in silence.", "foot.top": "Back to top",
+        "modal.notes": "Tasting Notes", "modal.origin": "Origin", "modal.caffeine": "Caffeine Strength",
+        "modal.nutrition": "Per 12 oz Serving", "modal.add": "Add to Order",
+        "modal.kcal": "Kcal", "modal.sugar": "Sugar", "modal.protein": "Protein", "modal.caffeineUnit": "Caffeine",
+        "modal.added": "added to your order",
+        "aria.langTo": "Switch language", "aria.close": "Close quick view",
+        "flavor.pure": "Pure",
+      },
+      ru: {
+        "nav.home": "Главная", "nav.story": "История", "nav.menu": "Меню", "nav.builder": "Конструктор", "nav.process": "Процесс", "nav.visit": "Визит",
+        "hero.badge": "Основано в 2016 — Монозерно",
+        "hero.t1": "Создано в тишине,", "hero.t2": "сварено до совершенства.",
+        "hero.sub": "Полупрозрачный ритуал терпения и жара. Каждое зерно обжаривается медленно, на самой грани темноты, чтобы каждая чашка несла свой собственный свет.",
+        "hero.cta": "Исследовать обжарку", "hero.scroll": "Листайте",
+        "story.eyebrow": "Наша философия",
+        "story.t1": "Искусство ", "story.t2": "тихой обжарки",
+        "story.p1": "Кофе создаётся не только жаром — но <strong>вниманием</strong>. В Glass Coffee Co. мы отказываемся от шумной спешки индустриальных машин и возвращаемся к старому ритму: <strong>слабый жар, медленное развитие, полная тишина.</strong>",
+        "story.p2": "Наша печь вращается вручную. Мы слушаем первый треск так же, как музыканты слушают ноту, — и снимаем партию на удар позже, чем решилась бы толпа, раскрывая карамельную глубину, не сжигая ясность зерна.",
+        "story.p3": "Результат — чашка, которая на вкус как комната, где её обжарили: тихая, тёплая и честная.",
+        "story.sig": "— Мастера обжарки Glass",
+        "stat.arabica": "Только арабика", "stat.cupping": "Оценка каппинга", "stat.roasttime": "Медленная обжарка", "stat.origins": "Страны происхождения",
+        "menu.eyebrow": "Стеклянная коллекция", "menu.t1": "Фирменные ", "menu.t2": "обжарки",
+        "menu.view": "Быстрый просмотр",
+        "builder.eyebrow": "Ателье", "builder.t1": "Соберите свой ", "builder.t2": "Напиток",
+        "builder.copy": "Соберите чашку в реальном времени — выберите происхождение, обжарку, молочную основу и ароматный сироп, и следите, как превью и цена обновляются мгновенно.",
+        "builder.origin": "Происхождение зерна", "builder.roast": "Степень обжарки", "builder.milk": "Молочная основа", "builder.flavor": "Ароматный сироп",
+        "builder.add": "Добавить в заказ",
+        "builder.desc_black": " без молока", "builder.desc_on": " на ", "builder.desc_plus": " + ", "builder.pure": "Чисто",
+        "builder.toast": "создано для вас",
+        "process.eyebrow": "Ритуал экстракции", "process.t1": "От зерна до ", "process.t2": "чашки",
+        "process.s1t": "Сбор", "process.s2t": "Тихая обжарка", "process.s3t": "Помол", "process.s4t": "Экстракция",
+        "process.s1d": "Вручную собранные ягоды на максимальной высоте, медленная ферментация двенадцать дней.",
+        "process.s2d": "Развитие на слабом жаре в почти полной тишине, снято на удар позже первого треска.",
+        "process.s3d": "Жерновой помол за секунды до заваривания, чтобы сохранить каждый ароматический состав.",
+        "process.s4d": "Точная вода, температура и время — извлечено в прозрачный стакан света.",
+        "foot.blurb": "Медленная обжарочная и фильтр-бар, спрятанный в квартале старых стеклянных домов. Приходите смотреть, как работает тишина.",
+        "foot.visit": "Визит", "foot.address": "14 Фростед Лейн, квартал Стеклянных домов", "foot.phone": "+1 (555) 014-2026",
+        "foot.hours": "Часы работы", "foot.h1": "Пн — Пт · 7:00 — 19:00", "foot.h2": "Суббота · 8:00 — 22:00", "foot.h3": "Воскресенье · Обжарка и отдых",
+        "foot.copyright": "© 2026 Glass Coffee Co. — Создано в тишине.", "foot.top": "Наверх",
+        "modal.notes": "Дегустационные ноты", "modal.origin": "Происхождение", "modal.caffeine": "Крепость кофеина",
+        "modal.nutrition": "На порцию 355 мл", "modal.add": "Добавить в заказ",
+        "modal.kcal": "Ккал", "modal.sugar": "Сахар", "modal.protein": "Белки", "modal.caffeineUnit": "Кофеин",
+        "modal.added": "добавлено в заказ",
+        "lang.toRu": "Переключить язык", "aria.close": "Закрыть быстрый просмотр",
+        "aria.pure": "Чусто",
+      },
+    };
+
+    /* ============================================================
+       PRODUCT DATA (per language)
+       ============================================================ */
+    const ARTS = {
+      espresso: '<svg viewBox="0 0 24 24"><path d="M4 8h12v5a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/><path d="M16 9h2a2 2 0 0 1 0 4h-2"/><path d="M10 16v3M7 19h6"/></svg>',
+      coldbrew: '<svg viewBox="0 0 24 24"><path d="M4 8h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M16 10h2.5a2.5 2.5 0 0 1 0 5H16"/></svg>',
+      tea: '<svg viewBox="0 0 24 24"><path d="M6 9h12v3a6 6 0 0 1-6 6h0a6 6 0 0 1-6-6z"/><path d="M9 3l1.5 3M13.5 3L15 6"/></svg>',
+    };
+
+    const PRODUCTS = {
+      en: [
+        { id: "obsidian", name: "Espresso Obsidian", cat: "espresso", art: "espresso", price: 4.5, badge: "Best Seller", tagline: "A shard of pure espresso light.", notes: "blackcurrant · bitter cacao · smoked amber", tasting: ["Blackcurrant", "Bitter Cacao", "Smoked Amber"], origin: "Colombia · Huila", originDetail: "Volcanic slopes, 1,750m, washed process.", caffeine: 5, nutrition: { kcal: "18", sugar: "0g", protein: "1g", caffeine: "210mg" } },
+        { id: "velvet", name: "Velvet Latte", cat: "espresso", art: "espresso", price: 5.5, badge: "Signature", tagline: "Folded silk, never frothed.", notes: "toasted hazelnut · crema · vanilla mist", tasting: ["Toasted Hazelnut", "Sweet Crema", "Vanilla Mist"], origin: "Brazil · Cerrado", originDetail: "Gentle plateaus, 1,100m, natural process.", caffeine: 3, nutrition: { kcal: "190", sugar: "12g", protein: "8g", caffeine: "120mg" } },
+        { id: "golden", name: "Golden Pour", cat: "espresso", art: "espresso", price: 6.0, badge: "Limited", tagline: "Poured slow, watched closely.", notes: "apricot · jasmine · golden caramel", tasting: ["Apricot", "Jasmine", "Golden Caramel"], origin: "Ethiopia · Yirgacheffe", originDetail: "Highland gardens, 2,000m, heirloom varieties.", caffeine: 3, nutrition: { kcal: "6", sugar: "0g", protein: "0.5g", caffeine: "130mg" } },
+        { id: "crystal", name: "Cold Brew Crystal", cat: "coldbrew", art: "coldbrew", price: 5.0, badge: "18h Steep", tagline: "Steeped in absolute stillness.", notes: "bergamot · raw honey · crystalline finish", tasting: ["Bergamot", "Raw Honey", "Crystalline Finish"], origin: "Kenya · AA", originDetail: "Red-soil highlands, 1,800m, double-washed.", caffeine: 4, nutrition: { kcal: "12", sugar: "0g", protein: "0g", caffeine: "180mg" } },
+        { id: "nitro", name: "Nitro Cloud", cat: "coldbrew", art: "coldbrew", price: 6.5, badge: "New", tagline: "A velvet head on a dark river.", notes: "cascara fizz · dark cocoa · velvet foam", tasting: ["Cascara Fizz", "Dark Cocoa", "Velvet Foam"], origin: "Guatemala · Antigua", originDetail: "Ash-enriched valley soil, 1,500m, honey process.", caffeine: 4, nutrition: { kcal: "45", sugar: "8g", protein: "1g", caffeine: "190mg" } },
+        { id: "oolong", name: "Amber Oolong", cat: "tea", art: "tea", price: 4.8, badge: "Artisan", tagline: "The quiet cousin of the bean.", notes: "roasted grain · stone fruit · wild honey", tasting: ["Roasted Grain", "Stone Fruit", "Wild Honey"], origin: "Taiwan · Ali Shan", originDetail: "Misty mountain terraces, 1,600m, charcoal roast.", caffeine: 2, nutrition: { kcal: "2", sugar: "0g", protein: "0g", caffeine: "55mg" } },
+      ],
+      ru: [
+        { id: "obsidian", name: "Эспрессо Обсидиан", cat: "espresso", art: "espresso", price: 4.5, badge: "Хит продаж", tagline: "Осколок чистого эспрессо-света.", notes: "чёрная смородина · горький какао · копчёный янтарь", tasting: ["Чёрная смородина", "Горький какао", "Копчёный янтарь"], origin: "Колумбия · Уила", originDetail: "Вулканические склоны, 1750 м, мытая обработка.", caffeine: 5, nutrition: { kcal: "18", sugar: "0г", protein: "1г", caffeine: "210мг" } },
+        { id: "velvet", name: "Бархатный латте", cat: "espresso", art: "espresso", price: 5.5, badge: "Фирменный", tagline: "Шёлк, свёрнутый, а не взбитый.", notes: "жареный фундук · крема · ванильная дымка", tasting: ["Жареный фундук", "Сладкая крема", "Ванильная дымка"], origin: "Бразилия · Серрадо", originDetail: "Пологие плато, 1100 м, натуральная обработка.", caffeine: 3, nutrition: { kcal: "190", sugar: "12г", protein: "8г", caffeine: "120мг" } },
+        { id: "golden", name: "Золотая заливка", cat: "espresso", art: "espresso", price: 6.0, badge: "Лимитированный", tagline: "Налито медленно, замечено пристально.", notes: "абрикос · жасмин · золотая карамель", tasting: ["Абрикос", "Жасмин", "Золотая карамель"], origin: "Эфиопия · Иргачеффе", originDetail: "Высокогорные сады, 2000 м, старинные сорта.", caffeine: 3, nutrition: { kcal: "6", sugar: "0г", protein: "0.5г", caffeine: "130мг" } },
+        { id: "crystal", name: "Колд брю Кристал", cat: "coldbrew", art: "coldbrew", price: 5.0, badge: "18ч Настой", tagline: "Заварено в абсолютной тишине.", notes: "бергамот · сырой мёд · кристальное послевкусие", tasting: ["Бергамот", "Сырой мёд", "Кристальное послевкусие"], origin: "Кения · AA", originDetail: "Краснозёмные нагорья, 1800 м, двойная мойка.", caffeine: 4, nutrition: { kcal: "12", sugar: "0г", protein: "0г", caffeine: "180мг" } },
+        { id: "nitro", name: "Нитро Клауд", cat: "coldbrew", art: "coldbrew", price: 6.5, badge: "Новинка", tagline: "Бархатная шапка на тёмной реке.", notes: "шипучка каскара · тёмное какао · бархатная пена", tasting: ["Шипучка каскара", "Тёмное какао", "Бархатная пена"], origin: "Гватемала · Антигуа", originDetail: "Почвы вулканического пепла, 1500 м, медовый процесс.", caffeine: 4, nutrition: { kcal: "45", sugar: "8г", protein: "1г", caffeine: "190мг" } },
+        { id: "oolong", name: "Янтарный улун", cat: "tea", art: "tea", price: 4.8, badge: "Авторский", tagline: "Тихий родственник зерна.", notes: "жареное зерно · косточковые · дикий мёд", tasting: ["Жареное зерно", "Косточковые", "Дикий мёд"], origin: "Тайвань · Алишань", originDetail: "Туманные террасы, 1600 м, угольный обжиг.", caffeine: 2, nutrition: { kcal: "2", sugar: "0г", protein: "0г", caffeine: "55мг" } },
+      ],
+    };
+
+    const FILTERS = {
+      en: [{ id: "all", label: "All" }, { id: "espresso", label: "Espresso Bar" }, { id: "coldbrew", label: "Cold Brews" }, { id: "tea", label: "Artisanal Tea" }],
+      ru: [{ id: "all", label: "Все" }, { id: "espresso", label: "Эспрессо-бар" }, { id: "coldbrew", label: "Колд брю" }, { id: "tea", label: "Чай-ателье" }],
+    };
+
+    const BUILDER = {
+      en: {
+        basePrice: 4.0,
+        origins: [
+          { id: "ethiopia", name: "Ethiopia · Yirgacheffe", note: "Floral · Bergamot", base: 0.0, color: "#4a2c14" },
+          { id: "colombia", name: "Colombia · Huila", note: "Caramel · Red Apple", base: 0.0, color: "#3f2410" },
+          { id: "guatemala", name: "Guatemala · Antigua", note: "Dark Chocolate · Spice", base: 0.3, color: "#331c0e" },
+          { id: "kenya", name: "Kenya · AA", note: "Blackcurrant · Grapefruit", base: 0.5, color: "#2a170b" },
+          { id: "brazil", name: "Brazil · Cerrado", note: "Peanut · Toffee", base: 0.0, color: "#3a2010" },
+          { id: "sumatra", name: "Sumatra · Mandheling", note: "Earthy · Cedar", base: 0.4, color: "#241208" },
+        ],
+        roasts: [
+          { id: "light", name: "Light Roast", note: "Bright & Floral", add: 0.0, factor: 1.35 },
+          { id: "medium", name: "Medium Roast", note: "Balanced & Sweet", add: 0.4, factor: 1.0 },
+          { id: "dark", name: "Dark Roast", note: "Deep & Smoky", add: 0.2, factor: 0.62 },
+        ],
+        milks: [
+          { id: "black", name: "Black", note: "No milk", add: 0.0, t: 0 },
+          { id: "whole", name: "Whole Milk", note: "Creamy", add: 0.5, t: 0.3 },
+          { id: "oat", name: "Oat Milk", note: "Silky", add: 0.8, t: 0.36 },
+          { id: "almond", name: "Almond Milk", note: "Nutty", add: 0.9, t: 0.42 },
+          { id: "coconut", name: "Coconut Milk", note: "Tropical", add: 1.2, t: 0.48 },
+        ],
+        flavors: [
+          { id: "none", name: "No Flavor", note: "Pure", add: 0.0 },
+          { id: "vanilla", name: "Vanilla", note: "Sweet orchid", add: 0.6 },
+          { id: "caramel", name: "Caramel", note: "Burnt sugar", add: 0.6 },
+          { id: "hazelnut", name: "Hazelnut", note: "Toasted nut", add: 0.7 },
+          { id: "chocolate", name: "Dark Chocolate", note: "Bitter cacao", add: 0.8 },
+          { id: "cardamom", name: "Cardamom", note: "Aromatic spice", add: 0.9 },
+        ],
+      },
+      ru: {
+        basePrice: 4.0,
+        origins: [
+          { id: "ethiopia", name: "Эфиопия · Иргачеффе", note: "Цветочный · Бергамот", color: "#4a2c14" },
+          { id: "colombia", name: "Колумбия · Уила", note: "Карамель · Красное яблоко", color: "#3f2410" },
+          { id: "guatemala", name: "Гватемала · Антигуа", note: "Тёмный шоколад · Специи", color: "#331c0e" },
+          { id: "kenya", name: "Кения · AA", note: "Чёрная смородина · Грейпфрут", color: "#2a170b" },
+          { id: "brazil", name: "Бразилия · Серрадо", note: "Арахис · Ириска", color: "#3a2010" },
+          { id: "sumatra", name: "Суматра · Мандхелинг", note: "Землистый · Кедр", color: "#241208" },
+        ],
+        roasts: [
+          { id: "light", name: "Светлая обжарка", note: "Яркий и цветочный", add: 0.0, factor: 1.35 },
+          { id: "medium", name: "Средняя обжарка", note: "Сбалансированный и сладкий", add: 0.4, factor: 1.0 },
+          { id: "dark", name: "Тёмная обжарка", note: "Глубокий и дымный", add: 0.2, factor: 0.62 },
+        ],
+        milks: [
+          { id: "black", name: "Без молока", note: "Чёрный", add: 0.0, t: 0 },
+          { id: "whole", name: "Цельное молоко", note: "Сливочный", add: 0.5, t: 0.3 },
+          { id: "oat", name: "Овсяное молоко", note: "Шелковистый", add: 0.8, t: 0.36 },
+          { id: "almond", name: "Миндальное молоко", note: "Ореховый", add: 0.9, t: 0.42 },
+          { id: "coconut", name: "Кокосовое молоко", note: "Тропический", add: 1.2, t: 0.48 },
+        ],
+        flavors: [
+          { id: "none", name: "Без сиропа", note: "Чисто", add: 0.0 },
+          { id: "vanilla", name: "Ваниль", note: "Сладкая орхидея", add: 0.6 },
+          { id: "caramel", name: "Карамель", note: "Жжёный сахар", add: 0.6 },
+          { id: "hazelnut", name: "Фундук", note: "Жареный орех", add: 0.7 },
+          { id: "chocolate", name: "Тёмный шоколад", note: "Горький какао", add: 0.8 },
+          { id: "cardamom", name: "Кардамон", note: "Пряный аромат", add: 0.9 },
+        ],
+      },
+    };
+
+    /* ============================================================
+       UI BOOTSTRAP
+       ============================================================ */
+    (() => {
+      "use strict";
+
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => [...ctx.querySelectorAll(sel)];
+      const clamp01 = (n) => Math.min(Math.max(n, 0), 1);
+
+      let lang = localStorage.getItem("gcc-lang") || "en";
+      const t = (key) => (I18N[lang] && I18N[lang][key]) || I18N.en[key] || key;
+
+      /* ---------- DOM refs ---------- */
+      const menuGrid = $("#menu-grid");
+      const filterTabs = $("#filter-tabs");
+      const langBtn = $("#lang-toggle");
+      const modal = $("#modal");
+      const modalContent = $("#modal-content");
+      const modalClose = $("#modal-close");
+      const toast = $("#toast");
+
+      /* ==========================================================
+         MENU RENDERING (language-aware)
+         ========================================================== */
+      function renderFilters() {
+        const active = filterTabs.querySelector(".tab-btn.active");
+        const cur = active ? active.dataset.filter : "all";
+        filterTabs.innerHTML = FILTERS[lang].map((f) => `
+          <button class="tab-btn ${f.id === cur ? "active" : ""}" data-filter="${f.id}" role="tab" aria-selected="${f.id === cur}">${f.label}</button>
+        `).join("");
+      }
+
+      function renderMenuCards(cat, animate = true) {
+        const list = PRODUCTS[lang].filter((p) => cat === "all" || p.cat === cat);
+        menuGrid.innerHTML = list.map((p) => `
+          <article class="glass menu-card js-sheen" data-id="${p.id}" data-category="${p.cat}" tabindex="0"
+                   role="button" aria-label="${p.name}">
+            ${p.badge ? `<span class="micro-badge">${p.badge}</span>` : ""}
+            <div class="menu-art" aria-hidden="true">${ARTS[p.art]}</div>
+            <h3>${p.name}</h3>
+            <p class="notes">${p.notes}. <em>${p.tagline}</em></p>
+            <div class="price-row">
+              <span class="price">$${p.price.toFixed(2)}</span>
+              <button class="view-btn" data-id="${p.id}">${t("menu.view")}
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </button>
+            </div>
+          </article>
+        `).join("");
+
+        menuGrid.querySelectorAll(".menu-card").forEach((card, i) => {
+          if (animate) {
+            card.style.animationDelay = `${i * 60}ms`;
+            card.classList.add("is-filtering");
+          }
+          card.addEventListener("click", () => openModal(card.dataset.id));
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openModal(card.dataset.id); }
+          });
+        });
+        attachSheen(menuGrid.querySelectorAll(".js-sheen"));
+      }
+
+      filterTabs.addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        renderFilters();
+        const fresh = filterTabs.querySelector(`.tab-btn[data-filter="${btn.dataset.filter}"]`);
+        if (fresh) fresh.classList.add("active");
+        renderMenuCards(btn.dataset.filter);
+      });
+
+      /* ==========================================================
+         QUICK VIEW MODAL
+         ========================================================== */
+      let lastFocused = null;
+
+      function openModal(id) {
+        const p = PRODUCTS[lang].find((x) => x.id === id);
+        if (!p) return;
+        lastFocused = document.activeElement;
+        const meter = Array.from({ length: 5 }, (_, i) => `<span class="${i < p.caffeine ? "on" : ""}"></span>`).join("");
+        const n = p.nutrition;
+
+        modalContent.innerHTML = `
+          <div class="modal-hero">
+            <div class="modal-art" aria-hidden="true">${ARTS[p.art]}</div>
+            <div>
+              ${p.badge ? `<span class="micro-badge" style="position:static;display:inline-block;margin-bottom:10px;">${p.badge}</span>` : ""}
+              <h3 id="modal-name">${p.name}</h3>
+              <div class="tagline">${p.tagline}</div>
+            </div>
+          </div>
+
+          <div class="modal-section">
+            <h5>${t("modal.notes")}</h5>
+            <div class="tasting-chips">${p.tasting.map((x) => `<span>${x}</span>`).join("")}</div>
+          </div>
+
+          <div class="modal-section">
+            <h5>${t("modal.origin")}</h5>
+            <div class="origin-line"><b>${p.origin}</b></div>
+            <p style="color:var(--cream-dim);font-size:.86rem;margin-top:6px;">${p.originDetail || p.originNote || ""}</p>
+          </div>
+
+          <div class="modal-section">
+            <h5>${t("modal.caffeine")}</h5>
+            <div class="meter" aria-label="${t("modal.caffeine")} ${p.caffeine} / 5">${meter}</div>
+          </div>
+
+          <div class="modal-section">
+            <h5>${t("modal.nutrition")}</h5>
+            <div class="nutrition">
+              <div><b>${n.kcal}</b><small>${t("modal.kcal")}</small></div>
+              <div><b>${n.sugar}</b><small>${t("modal.sugar")}</small></div>
+              <div><b>${n.protein}</b><small>${t("modal.protein")}</small></div>
+              <div><b>${n.caffeine}</b><small>${t("modal.caffeineUnit")}</small></div>
+            </div>
+          </div>
+
+          <div class="modal-footer">
+            <div class="modal-price">$${p.price.toFixed(2)}</div>
+            <button class="add-btn" id="modal-add">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+              ${t("modal.add")}
+            </button>
+          </div>
+        `;
+
+        $("#modal-add", modalContent).addEventListener("click", () => {
+          showToast(`<b>${p.name}</b> · ${t("modal.added")} — $${p.price.toFixed(2)}`);
+        });
+
+        modal.classList.add("open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.classList.add("no-scroll");
+        modalClose.focus();
+      }
+
+      function closeModal() {
+        modal.classList.remove("open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("no-scroll");
+        if (lastFocused) lastFocused.focus();
+      }
+
+      modalClose.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+
+      /* ==========================================================
+         COFFEE BUILDER
+         ========================================================== */
+      const state = { origin: "ethiopia", roast: "light", milk: "black", flavor: "none" };
+      const groupDefs = [
+        { key: "origin", el: $("#builder-origin") },
+        { key: "roast", el: $("#builder-roast") },
+        { key: "milk", el: $("#builder-milk") },
+        { key: "flavor", el: $("#builder-flavor") },
+      ];
+
+      const find = (key, id) => BUILDER[lang][key + "s"].find((d) => d.id === id);
+
+      function renderBuilderChips() {
+        groupDefs.forEach((g) => {
+          g.el.innerHTML = BUILDER[lang][g.key + "s"].map((item) => `
+            <button class="chip ${item.id === state[g.key] ? "active" : ""}" data-value="${item.id}"
+                    role="radio" aria-checked="${item.id === state[g.key]}">
+              ${item.name}<span class="sub">${item.note}</span>
+            </button>
+          `).join("");
+        });
+      }
+
+      const hexToRgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+      const rgbStr = (c) => `rgb(${c[0]},${c[1]},${c[2]})`;
+      const mixRgb = (a, b, x) => a.map((v, i) => Math.round(v + (b[i] - v) * x));
+      const cream = [245, 230, 211];
+
+      const liquidGrad = $("#liquidGrad");
+      const liquidStops = liquidGrad.querySelectorAll("stop");
+      const milkSwirl = $("#milkSwirl");
+      const flavorBadge = $("#flavor-badge");
+      const previewTitle = $("#preview-title");
+      const previewSub = $("#preview-sub");
+      const previewPrice = $("#preview-price");
+
+      function renderBuilder() {
+        groupDefs.forEach((g) => {
+          g.el.querySelectorAll(".chip").forEach((c) => {
+            const on = c.dataset.value === state[g.key];
+            c.classList.toggle("active", on);
+            c.setAttribute("aria-checked", String(on));
+          });
+        });
+
+        const B = BUILDER[lang];
+        const price = B.basePrice + find("origin", state.origin).base + find("roast", state.roast).add + find("milk", state.milk).add + find("flavor", state.flavor).add;
+        previewPrice.textContent = price.toFixed(2);
+
+        const origin = find("origin", state.origin);
+        const roast = find("roast", state.roast);
+        const milk = find("milk", state.milk);
+        const flavor = find("flavor", state.flavor);
+
+        let c = hexToRgb(origin.color).map((v) => Math.min(255, Math.round(v * roast.factor)));
+        if (milk.t > 0) c = mixRgb(c, cream, milk.t);
+        liquidStops[0].setAttribute("stop-color", rgbStr(c));
+        liquidStops[1].setAttribute("stop-color", rgbStr(mixRgb(c, [10, 6, 3], 0.55)));
+
+        milkSwirl.setAttribute("opacity", milk.t > 0 ? "0.85" : "0");
+        flavorBadge.textContent = flavor.note;
+        previewTitle.textContent = origin.name.split("·")[1].trim();
+        previewSub.textContent =
+          `${roast.name} ${origin.name.split("·")[1].trim()}` +
+          (milk.id === "black" ? t("builder.desc_black") : t("builder.desc_on") + milk.name.toLowerCase()) +
+          (flavor.id === "none" ? "." : t("builder.desc_plus") + flavor.name.toLowerCase());
+      }
+
+      groupDefs.forEach((g) => {
+        g.el.addEventListener("click", (e) => {
+          const chip = e.target.closest(".chip");
+          if (!chip) return;
+          state[g.key] = chip.dataset.value;
+          g.el.querySelectorAll(".chip").forEach((c) => c.classList.toggle("active", c === chip));
+          renderBuilder();
+        });
+      });
+
+      $("#builder-add").addEventListener("click", () => {
+        const B = BUILDER[lang];
+        const price = Number(previewPrice.textContent);
+        const origin = find("origin", state.origin);
+        const roast = find("roast", state.roast);
+        const milk = find("milk", state.milk);
+        const flavor = find("flavor", state.flavor);
+        let desc = `${roast.name} ${origin.name.split("·")[1].trim()}`;
+        desc += milk.id === "black" ? t("builder.desc_black") : t("builder.desc_on") + milk.name.toLowerCase();
+        desc += flavor.id === "none" ? "" : t("builder.desc_plus") + flavor.name.toLowerCase();
+        showToast(`<b>${desc}</b> · ${t("builder.toast")} — $${price.toFixed(2)}`);
+      });
+
+      /* ==========================================================
+         TOAST + SHEEN + SCROLL UI
+         ========================================================== */
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.innerHTML = msg;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 2600);
+      }
+
+      function attachSheen(els) {
+        els.forEach((el) => {
+          if (el.__sheenBound) return;
+          el.__sheenBound = true;
+          el.addEventListener("mousemove", (e) => {
+            const r = el.getBoundingClientRect();
+            el.style.setProperty("--mx", `${e.clientX - r.left}px`);
+            el.style.setProperty("--my", `${e.clientY - r.top}px`);
+            el.classList.add("sheen-on");
+          });
+          el.addEventListener("mouseleave", () => el.classList.remove("sheen-on"));
+        });
+      }
+
+      /* scroll progress, navbar, spy, reveals, counters */
+      const progressBar = $("#scroll-progress");
+      const navbar = $("#navbar");
+      const onProgress = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        progressBar.style.width = `${clamp01(window.scrollY / max) * 100}%`;
+      };
+      const onNavbarScroll = () => navbar.classList.toggle("is-scrolled", window.scrollY > 40);
+
+      const revealEls = $$("[data-reveal]");
+      const revealObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) { entry.target.classList.add("is-visible"); revealObserver.unobserve(entry.target); }
+        });
+      }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
+      revealEls.forEach((el) => revealObserver.observe(el));
+
+      const counters = $$(".counter");
+      const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+      const runCounter = (el) => {
+        const target = parseFloat(el.dataset.target);
+        const duration = 1800;
+        let start = null;
+        const tick = (ts) => {
+          if (start === null) start = ts;
+          const p = clamp01((ts - start) / duration);
+          el.textContent = Math.round(easeOutCubic(p) * target);
+          if (p < 1) requestAnimationFrame(tick);
+          else el.textContent = target;
+        };
+        requestAnimationFrame(tick);
+      };
+      const counterObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => { if (entry.isIntersecting) { runCounter(entry.target); counterObserver.unobserve(entry.target); } });
+      }, { threshold: 0.6 });
+      counters.forEach((c) => counterObserver.observe(c));
+
+      const navLinks = $$(".nav-links a");
+      const sections = navLinks.map((l) => $(l.getAttribute("href"))).filter(Boolean);
+      const onScrollSpy = () => {
+        const pos = window.scrollY + window.innerHeight * 0.35;
+        let current = sections[0];
+        sections.forEach((sec) => { if (sec.offsetTop <= pos) current = sec; });
+        navLinks.forEach((link) => link.classList.toggle("active", link.getAttribute("href") === `#${current.id}`));
+      };
+
+      const burger = $("#nav-burger");
+      const navList = $("#nav-links");
+      const closeMenu = () => {
+        burger.classList.remove("open");
+        navList.classList.remove("open");
+        burger.setAttribute("aria-expanded", "false");
+      };
+      burger.addEventListener("click", () => {
+        const open = navList.classList.toggle("open");
+        burger.classList.toggle("open", open);
+        burger.setAttribute("aria-expanded", String(open));
+      });
+      navList.addEventListener("click", (e) => { if (e.target.closest("a")) closeMenu(); });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+
+      let ticking = false;
+      const onScroll = () => {
+        onProgress();
+        onNavbarScroll();
+        onScrollSpy();
+        ticking = false;
+      };
+      window.addEventListener("scroll", () => {
+        if (!ticking) { requestAnimationFrame(onScroll); ticking = true; }
+      }, { passive: true });
+
+      /* ==========================================================
+         LANGUAGE SWITCHER
+         ========================================================== */
+      function applyLang() {
+        document.documentElement.lang = lang;
+        $$("[data-i18n]").forEach((el) => { el.innerHTML = t(el.dataset.i18n); });
+        langBtn.textContent = lang === "en" ? "RU" : "EN";
+        langBtn.setAttribute("aria-label", lang === "en" ? "Switch to Russian" : "Switch to English");
+
+        renderFilters();
+        renderMenuCards(filterTabs.querySelector(".tab-btn.active")?.dataset.filter || "all", false);
+        renderBuilderChips();
+        renderBuilder();
+        localStorage.setItem("gcc-lang", lang);
+      }
+
+      langBtn.addEventListener("click", () => {
+        lang = lang === "en" ? "ru" : "en";
+        applyLang();
+      });
+
+      /* ==========================================================
+         INIT
+         ========================================================== */
+      renderBuilderChips();
+      renderFilters();
+      renderMenuCards("all");
+      attachSheen($$(".js-sheen"));
+      renderBuilder();
+      onProgress();
+      onNavbarScroll();
+      onScrollSpy();
+    })();
+  </script>
+</body>
+</html>
