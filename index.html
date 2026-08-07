@@ -58,7 +58,9 @@
       font-family: var(--font-body);
       font-weight: 300;
       color: var(--cream);
-      background: var(--bg-deep);
+      background:
+        radial-gradient(ellipse 80% 50% at 50% 0%, #1b140c 0%, transparent 62%),
+        linear-gradient(160deg, #0F0B08 0%, #120C08 45%, var(--bg-roast) 100%);
       overflow-x: hidden;
       line-height: 1.6;
       min-height: 100vh;
@@ -73,8 +75,7 @@
       pointer-events: none;
       background:
         radial-gradient(ellipse 90% 60% at 50% 6%, rgba(212, 175, 55, 0.08), transparent 60%),
-        linear-gradient(160deg, #0F0B08 0%, #120C08 45%, var(--bg-roast) 100%),
-        radial-gradient(ellipse 60% 50% at 50% 112%, rgba(26, 18, 11, 0.92), transparent 70%);
+        radial-gradient(ellipse 70% 60% at 50% 115%, rgba(26, 18, 11, 0.35), transparent 70%);
     }
 
     body.no-scroll { overflow: hidden; }
@@ -1310,25 +1311,29 @@
     /* ---------- Materials ---------- */
     const bumpTex = makeGrainTexture();
     const beanMat = new THREE.MeshPhysicalMaterial({
-      color: 0x2a1810,
+      color: 0x4a2e1a,
+      emissive: 0x1a0e06,
+      emissiveIntensity: 0.18,
       roughness: 0.52,
       metalness: 0.06,
       clearcoat: 0.35,
       clearcoatRoughness: 0.32,
       bumpMap: bumpTex,
       bumpScale: 0.55,
-      envMapIntensity: 0.85,
+      envMapIntensity: 1.15,
     });
 
     const satMat = new THREE.MeshPhysicalMaterial({
-      color: 0x2a1810,
+      color: 0x4a2e1a,
+      emissive: 0x1a0e06,
+      emissiveIntensity: 0.12,
       roughness: 0.55,
       metalness: 0.05,
       clearcoat: 0.3,
       clearcoatRoughness: 0.35,
       bumpMap: bumpTex,
       bumpScale: 0.5,
-      envMapIntensity: 0.8,
+      envMapIntensity: 1.0,
     });
 
     /* ---------- Hero bean ---------- */
@@ -1361,21 +1366,21 @@
     });
 
     /* ---------- Lighting ---------- */
-    scene.add(new THREE.AmbientLight(0xd9c9a8, 0.35));
+    scene.add(new THREE.AmbientLight(0xd9c9a8, 0.45));
 
-    const keyLight = new THREE.DirectionalLight(0xffe8c2, 2.0);
+    const keyLight = new THREE.DirectionalLight(0xffe8c2, 3.2);
     keyLight.position.set(5, 6, 6);
     scene.add(keyLight);
 
-    const goldSpot = new THREE.SpotLight(0xd4af37, 26, 14, Math.PI / 5, 0.55, 1.2);
+    const goldSpot = new THREE.SpotLight(0xd4af37, 36, 14, Math.PI / 5, 0.55, 1.2);
     goldSpot.position.set(-4, 5, 5);
     scene.add(goldSpot, goldSpot.target);
 
-    const rim = new THREE.DirectionalLight(0x8a5a2a, 0.9);
+    const rim = new THREE.DirectionalLight(0x8a5a2a, 1.5);
     rim.position.set(-4, -2, -4);
     scene.add(rim);
 
-    const fill = new THREE.DirectionalLight(0x6f8fb2, 0.45);
+    const fill = new THREE.DirectionalLight(0x6f8fb2, 0.6);
     fill.position.set(-3, -3, 2);
     scene.add(fill);
 
