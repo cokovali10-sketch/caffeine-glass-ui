@@ -1,44 +1,104 @@
-# Glass Coffee Co. 🌟
+<div align="center">
 
-Premium one-page website for a specialty coffee brand — "Crafted in Silence, Brewed to Perfection".
-Dark frosted-glass (glassmorphism) UI with a real-time 3D coffee bean rendered in WebGL (Three.js).
+# ☕ Glass Coffee Co.
 
-## ✨ Features
+**Premium one-page coffee studio with real-time 3D WebGL rendering**
 
-- **3D procedural coffee bean** — authentic elliptical shape, pinched tapered tips and the
-  iconic central Arabica crease, built from a custom parametric geometry (Three.js via CDN).
-- **Glassmorphism UI** — frosted-glass cards, cursor-following sheen highlights, gold/cream palette.
-- **Performance-first** — the WebGL render loop fully pauses when idle/hidden and caps device
-  pixel ratio, keeping the backdrop cheap on low-end devices.
-- **Signature Roasts menu** — filtering tabs (All / Espresso Bar / Cold Brews / Artisanal Tea).
-- **Quick View modal** — tasting notes, origin, caffeine strength and nutrition per cup.
-- **Coffee Builder** — pick origin, roast, milk base and flavor shot with a live cup preview
-  and instant price calculation.
-- **RU / EN language switch** — one-click toggle, preference saved in `localStorage`, with an
-  animated stat counters and scroll-spy navigation.
+Crafted in Silence, Brewed to Perfection
 
-## 🧰 Stack
+[![HTML5](https://img.shields.io/badge/HTML5-%23E34F26.svg?style=flat&logo=html5&logoColor=white)](#)
+[![CSS3](https://img.shields.io/badge/CSS3-%231572B6.svg?style=flat&logo=css3&logoColor=white)](#)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E.svg?style=flat&logo=javascript&logoColor=black)](#)
+[![Three.js](https://img.shields.io/badge/Three.js-black?style=flat&logo=three.js&logoColor=white)](#)
+[![License](https://img.shields.io/badge/License-MIT-green.svg)](#license)
 
-- 100% static: semantic HTML5 + modular CSS3 + vanilla ES6+ JavaScript.
-- [Three.js r160](https://unpkg.com/three@0.160.0/build/three.module.js) via CDN for the 3D scene.
-- Google Fonts: Cormorant Garamond + Manrope.
-
-## 🚀 Run locally
-
-```bash
-# run a simple static server from the project folder (Python)
-python -m http.server 8080
-# open http://localhost:8080
-```
-
-No build step required — it's a single `index.html`.
-
-## ☁️ Deploy to GitHub Pages
-
-1. Push this repository to GitHub.
-2. In the repo → **Settings → Pages** → Source: *Deploy from a branch* → select the `main` branch, folder `/ (root)`.
-3. The site publishes to `https://<your-username>.github.io/<repo-name>/`.
+</div>
 
 ---
 
-© 2026 Glass Coffee Co. — Crafted in silence.
+## Overview
+
+Glass Coffee Co. is a single-page specialty coffee brand website featuring a **real-time 3D procedural coffee bean** rendered in WebGL. The entire UI is built on a **glassmorphism design system** — frosted-glass cards, cursor-following sheen highlights, and a warm gold/cream palette — with zero build tools required.
+
+## Features
+
+### 3D WebGL Scene
+- **Procedural coffee bean geometry** — custom parametric mesh with authentic elliptical shape, pinched tapered tips, and the iconic central Arabica crease
+- Built with [Three.js r160](https://threejs.org/) via CDN — no bundler, no npm
+- Performance-aware render loop that **fully pauses when idle or hidden** and caps device pixel ratio for low-end devices
+
+### Glassmorphism UI
+- Frosted-glass cards with `backdrop-filter` blur
+- Cursor-following sheen highlights on interactive elements
+- Gold/cream color palette with smooth transitions
+
+### Coffee Menu
+- **Signature Roasts** — filterable tabs (All / Espresso Bar / Cold Brews / Artisanal Tea)
+- **Quick View modal** — tasting notes, origin, caffeine strength, and nutrition per cup
+
+### Coffee Builder
+- Pick origin, roast level, milk base, and flavor shot
+- Live cup preview with instant price calculation
+
+### Internationalization
+- One-click **RU / EN language toggle**
+- Preference persisted in `localStorage`
+- Animated stat counters and scroll-spy navigation
+
+## Architecture
+
+```
+caffeine-glass-ui/
+├── index.html          Single-page application entry point
+├── README.md
+└── .github/workflows/
+    └── ci.yml          GitHub Pages deployment
+```
+
+Everything lives in a single `index.html` — semantic HTML5, modular CSS3, and vanilla ES6+ JavaScript. Three.js is loaded from CDN for the 3D scene.
+
+## Getting Started
+
+### Prerequisites
+
+Any modern browser with WebGL support. No Node.js or build tools required.
+
+### Run Locally
+
+```bash
+# Python (any version)
+python -m http.server 8080
+
+# Or Node.js
+npx serve .
+
+# Then open http://localhost:8080
+```
+
+### Deploy to GitHub Pages
+
+1. Push this repository to GitHub
+2. Go to **Settings → Pages → Source**: *Deploy from a branch*
+3. Select the `main` branch, folder `/ (root)`
+4. Your site publishes to `https://<username>.github.io/<repo-name>/`
+
+## Tech Stack
+
+| Layer    | Technology                          |
+| -------- | ----------------------------------- |
+| Markup   | Semantic HTML5                      |
+| Styles   | Modular CSS3 (glassmorphism)        |
+| Logic    | Vanilla ES6+ JavaScript             |
+| 3D       | Three.js r160 (CDN)                 |
+| Fonts    | Cormorant Garamond + Manrope        |
+
+## Performance
+
+- Render loop pauses via `requestAnimationFrame` cancellation when tab is hidden
+- Device pixel ratio capped to prevent GPU overload on high-DPI screens
+- No external API calls — fully offline-capable after first load
+- Single file, zero dependencies, instant load
+
+## License
+
+MIT © 2026 Glass Coffee Co.
